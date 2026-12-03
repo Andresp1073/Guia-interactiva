@@ -228,7 +228,7 @@ export function Closing() {
                   Autores
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-200">
-                  Andrés Mauricio Peña Guasca
+                  Andres Mauricio Peña Guasca
                 </p>
               </div>
               <div>

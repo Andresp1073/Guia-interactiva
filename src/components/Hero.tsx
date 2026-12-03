@@ -154,7 +154,7 @@ export function Hero() {
                       <span className="block font-semibold uppercase tracking-wide text-slate-300">
                         Autores
                       </span>
-                      Andrés Mauricio Peña Guasca
+                      Andres Mauricio Peña Guasca
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
