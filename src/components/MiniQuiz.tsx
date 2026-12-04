@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   CheckCircle2,
   HelpCircle,
@@ -8,9 +7,13 @@ import {
   XCircle,
 } from 'lucide-react'
 import { quizQuestions } from '../data/content'
+import { useLocalStorage } from '../hooks/useLocalStorage'
 
 export function MiniQuiz() {
-  const [answers, setAnswers] = useState<Record<number, number>>({})
+  const [answers, setAnswers] = useLocalStorage<Record<number, number>>(
+    'fish-quiz-answers-v1',
+    {},
+  )
 
   const answeredCount = Object.keys(answers).length
   const total = quizQuestions.length
@@ -21,11 +24,11 @@ export function MiniQuiz() {
   const reset = () => setAnswers({})
 
   const resultMessage =
-    score === 4
-      ? 'Dominio del artículo: estás listo para integrar estas métricas a tu marco teórico.'
-      : score === 3
-        ? 'Buen nivel: revisa el detalle que falló y vuelve al paso de lectura crítica.'
-        : 'Vuelve al laboratorio: relee la tesis, la metodología y el hallazgo contraintuitivo.'
+    score === total
+      ? 'Dominio del artículo: puedes integrar estas métricas a tu marco teórico.'
+      : score >= total - 1
+        ? 'Buen nivel: revisa el detalle que falló.'
+        : 'Vuelve a la lectura crítica: repasa tesis, método y hallazgo.'
 
   return (
     <div className="overflow-hidden rounded-3xl border border-navy/10 bg-white shadow-soft">
@@ -112,6 +115,13 @@ export function MiniQuiz() {
                   <h4 className="mt-1 text-sm font-semibold leading-snug text-ink">
                     {question.question}
                   </h4>
+                  <p className="mt-2 flex items-start gap-1.5 text-[0.68rem] font-medium leading-relaxed text-slate-500">
+                    <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
+                    <span>
+                      <span className="font-bold text-amber-700">Pista:</span> revisa{' '}
+                      {question.hint}.
+                    </span>
+                  </p>
                 </div>
               </div>
 

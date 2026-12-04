@@ -3,15 +3,13 @@ import { GraduationCap, Menu, X } from 'lucide-react'
 
 const navItems = [
   { id: 'inicio', label: 'Inicio' },
-  { id: 'mapa', label: 'Menú' },
   { id: 'fase-1', label: 'Fase 1' },
   { id: 'fase-2', label: 'Fase 2' },
   { id: 'fase-3', label: 'Fase 3' },
-  { id: 'ia', label: 'IA' },
-  { id: 'cierre', label: 'Cierre' },
+  { id: 'ia', label: 'IA y referencias' },
 ]
 
-const steps = ['inicio', 'fase-1', 'fase-2', 'fase-3', 'ia', 'cierre']
+const steps = ['inicio', 'fase-1', 'fase-2', 'fase-3', 'ia']
 
 type NavbarProps = {
   activeId: string
@@ -20,10 +18,7 @@ type NavbarProps = {
 export function Navbar({ activeId }: NavbarProps) {
   const [open, setOpen] = useState(false)
   const stepIndex = steps.indexOf(activeId)
-  const progress =
-    activeId === 'mapa' || stepIndex <= 0
-      ? 0
-      : Math.round((stepIndex / (steps.length - 1)) * 100)
+  const progress = stepIndex <= 0 ? 0 : Math.round((stepIndex / (steps.length - 1)) * 100)
 
   return (
     <header className="sticky top-0 z-50 border-b border-navy/5 bg-white/85 backdrop-blur-xl">
@@ -32,7 +27,7 @@ export function Navbar({ activeId }: NavbarProps) {
           className="h-full bg-gradient-to-r from-tech via-royal to-emerald transition-[width] duration-150"
           style={{ width: `${progress}%` }}
           role="progressbar"
-          aria-valuenow={Math.round(progress)}
+          aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="Progreso de lectura"
@@ -74,24 +69,16 @@ export function Navbar({ activeId }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="#mapa"
-            className="hidden items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-xs font-semibold text-white transition hover:bg-royal lg:inline-flex"
-          >
-            Iniciar recorrido
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-navy/10 text-navy lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-navy/10 text-navy lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       {open ? (
