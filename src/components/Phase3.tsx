@@ -2,6 +2,7 @@ import { Activity, Award, CheckCircle2, Sigma, TriangleAlert } from 'lucide-reac
 import { Section } from './Section'
 import { Reveal } from './Reveal'
 import { Checklist } from './Checklist'
+import { ExpandableDetails } from './ExpandableDetails'
 import { adjustmentChecklist, techniqueReflections } from '../data/content'
 
 const achievements = [
@@ -28,6 +29,12 @@ export function Phase3() {
         next: { to: 'ia', label: 'IA y referencias' },
       }}
     >
+      <p className="rounded-2xl border border-tech/20 bg-tech/[0.04] p-4 text-sm leading-relaxed text-slate-700">
+        Compara los resultados con tus metas, identifica qué dificultad persiste y elige una acción
+        concreta para el próximo ciclo de estudio.
+      </p>
+
+      <ExpandableDetails summary="Ampliar: logros, dificultades, reflexión y plan de ajuste">
       <div className="grid gap-5 lg:grid-cols-2">
         <Reveal>
           <article className="h-full rounded-3xl border border-emerald/25 bg-white p-5 shadow-soft sm:p-6">
@@ -125,6 +132,7 @@ export function Phase3() {
           />
         </Reveal>
       </div>
+      </ExpandableDetails>
     </Section>
   )
 }

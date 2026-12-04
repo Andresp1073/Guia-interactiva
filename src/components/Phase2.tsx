@@ -6,6 +6,7 @@ import { Checklist } from './Checklist'
 import { TechniqueWork } from './TechniqueWork'
 import { TechResources } from './TechResources'
 import { smartChecklist } from '../data/content'
+import { ExpandableDetails } from './ExpandableDetails'
 
 export function Phase2() {
   return (
@@ -19,34 +20,43 @@ export function Phase2() {
         next: { to: 'fase-3', label: 'Fase 3 · Autoevaluación y ajuste' },
       }}
     >
-      <Reveal>
-        <ArticleBrief />
-      </Reveal>
+      <div className="rounded-2xl border border-tech/20 bg-tech/[0.04] p-4">
+        <p className="text-sm leading-relaxed text-slate-700">
+          <strong className="text-ink">Idea clave:</strong> Castrillón et al. (2020) reportan
+          91,67 % de aciertos con J48 en 121 estudiantes de una universidad. La muestra única
+          limita la generalización; lectura crítica, Cornell, paráfrasis y resumen convierten el
+          hallazgo en conocimiento verificable.
+        </p>
+      </div>
 
-      <Reveal delay={60}>
-        <div className="mt-5">
+      <div className="mt-5 space-y-3">
+        <ExpandableDetails summary="Ver artículo y ejemplos de las cuatro técnicas">
+          <div className="space-y-5">
+            <ArticleBrief />
           <TechResources />
-        </div>
-      </Reveal>
+            <TechniqueWork />
+          </div>
+        </ExpandableDetails>
 
-      <TechniqueWork />
-
-      <div className="mt-10 grid items-start gap-6 xl:grid-cols-12">
-        <div className="xl:col-span-7">
-          <Reveal>
-            <MiniQuiz />
-          </Reveal>
-        </div>
-        <div className="xl:col-span-5">
-          <Reveal delay={80}>
-            <Checklist
-              title="Checklist de seguimiento SMART"
-              subtitle="Marca tu avance."
-              storageKey="fish-smart-checklist-v1"
-              groups={smartChecklist}
-            />
-          </Reveal>
-        </div>
+        <ExpandableDetails summary="Practicar: mini-quiz y checklist SMART">
+          <div className="grid items-start gap-6 xl:grid-cols-12">
+            <div className="xl:col-span-7">
+              <Reveal>
+                <MiniQuiz />
+              </Reveal>
+            </div>
+            <div className="xl:col-span-5">
+              <Reveal delay={80}>
+                <Checklist
+                  title="Checklist de seguimiento SMART"
+                  subtitle="Marca tu avance."
+                  storageKey="fish-smart-checklist-v1"
+                  groups={smartChecklist}
+                />
+              </Reveal>
+            </div>
+          </div>
+        </ExpandableDetails>
       </div>
 
     </Section>

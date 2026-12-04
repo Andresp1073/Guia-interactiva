@@ -87,7 +87,7 @@ export const objectives: Objective[] = [
     letters: [
       { key: 'S', word: 'Específico', detail: 'Clasificación en IA.' },
       { key: 'M', word: 'Medible', detail: '2 papers/semana; 8 en 4 semanas.' },
-      { key: 'A', word: 'Alcanzable', detail: 'Lunes, jueves y laboratorio.' },
+      { key: 'A', word: 'Alcanzable', detail: 'Lectura el lunes y ficha con apuntes Cornell el sábado.' },
       { key: 'R', word: 'Relevante', detail: 'Marco teórico del proyecto.' },
       { key: 'T', word: 'Temporal', detail: '4 semanas.' },
     ],
@@ -117,7 +117,7 @@ export const objectives: Objective[] = [
     number: '03',
     title: 'Síntesis académica',
     objective:
-      'Elaborar 1 ficha de síntesis (paráfrasis + resumen analítico) por fuente consultada en Google Docs, redactando el estado del arte del Proyecto Integrador sin plagio al finalizar el corte.',
+      'Elaborar en Google Docs una ficha de síntesis por cada fuente consultada, con paráfrasis propia, resumen analítico y cita APA 7, para integrar evidencia al estado del arte del Proyecto Integrador antes de finalizar el corte académico.',
     accent: {
       gradient: 'from-amber to-royal',
       text: 'text-amber-700',
@@ -126,10 +126,10 @@ export const objectives: Objective[] = [
     },
     letters: [
       { key: 'S', word: 'Específico', detail: 'Ficha por fuente.' },
-      { key: 'M', word: 'Medible', detail: '1 ficha con cita APA.' },
-      { key: 'A', word: 'Alcanzable', detail: 'Flujo de 4 pasos.' },
+      { key: 'M', word: 'Medible', detail: 'Una ficha por fuente, con paráfrasis, resumen analítico y cita APA 7.' },
+      { key: 'A', word: 'Alcanzable', detail: 'Se construye desde los apuntes Cornell y la lectura crítica.' },
       { key: 'R', word: 'Relevante', detail: 'Estado del arte sin plagio.' },
-      { key: 'T', word: 'Temporal', detail: 'Al cierre del corte.' },
+      { key: 'T', word: 'Temporal', detail: 'Antes de finalizar el corte académico.' },
     ],
   },
 ]
@@ -418,7 +418,7 @@ export const smartChecklist: ChecklistGroup[] = [
     title: 'Objetivo 3 - Síntesis académica',
     tag: 'O3',
     items: [
-      { id: 'o3-1', label: 'Ficha de síntesis por fuente.' },
+      { id: 'o3-1', label: 'Elaboré una ficha por fuente con paráfrasis, resumen analítico y cita APA 7.' },
       { id: 'o3-2', label: 'Parafraseé sin copiar.' },
       { id: 'o3-3', label: 'Avancé el estado del arte.' },
     ],
@@ -489,11 +489,11 @@ export const aiRows: AiRow[] = [
     prompt:
       'Actúa como asistente de desarrollo y auditoría técnica: construye la interfaz interactiva en React/Tailwind, corrige los errores lógicos en la evaluación del Mini-Quiz y verifica la coherencia interna de los objetivos SMART antes del despliegue en Vercel.',
     contribution:
-      'Interfaz interactiva en React/Tailwind, corrección del Mini-Quiz y auditoría de coherencia SMART.',
+      'Interfaz React/Tailwind, revisión de la navegación y auditoría de los controles de evaluación y objetivos SMART.',
     modification:
-      'Se aplicaron los ajustes y se verificó la compilación y el lint antes del despliegue en Vercel.',
+      'Se corrigió el conteo del Mini-Quiz y los checklists, se alinearon los objetivos con el plan, y se validaron navegación, enlaces, diseño adaptable, lint y build.',
     justification:
-      'La IA aceleró la implementación; el equipo revisó el contenido académico y validó cada cambio.',
+      'La retroalimentación y el seguimiento hacen observable el monitoreo formativo; el equipo conservó el juicio y la autorregulación del aprendizaje (Zimmerman, 2002; Panadero, 2017).',
   },
 ]
 
@@ -502,51 +502,32 @@ export type TechResource = {
   name: string
   description: string
   url: string
-  category: string
 }
 
 export const techResources: TechResource[] = [
   {
     id: 'miro',
     name: 'Miro',
-    description: 'Mapa visual de los 5 temas y de las relaciones con el proyecto.',
+    description: 'Conecta los cinco temas en un mapa.',
     url: 'https://miro.com/',
-    category: 'Organización visual',
   },
   {
     id: 'google-docs',
     name: 'Google Docs',
-    description: 'Apuntes Cornell, paráfrasis y resumen con historial de cambios.',
+    description: 'Organiza apuntes y redacta síntesis.',
     url: 'https://docs.google.com/',
-    category: 'Escritura y colaboración',
   },
   {
     id: 'quizizz',
     name: 'Quizizz',
-    description: 'Quiz de comprensión lectora con retroalimentación inmediata.',
+    description: 'Comprueba la lectura con un quiz.',
     url: 'https://quizizz.com/',
-    category: 'Autoevaluación',
-  },
-  {
-    id: 'kahoot',
-    name: 'Kahoot!',
-    description: 'Repaso gamificado de conceptos y datos clave del artículo.',
-    url: 'https://kahoot.com/',
-    category: 'Autoevaluación',
   },
   {
     id: 'padlet',
     name: 'Padlet',
-    description: 'Muro colaborativo para dudas, acuerdos y ajustes del equipo.',
+    description: 'Comparte dudas y acuerdos del equipo.',
     url: 'https://padlet.com/',
-    category: 'Colaboración',
-  },
-  {
-    id: 'doi',
-    name: 'DOI del artículo',
-    description: 'Acceso a Castrillón et al. (2020) para verificar citas y datos.',
-    url: 'https://doi.org/10.4067/S0718-50062020000100093',
-    category: 'Fuente académica',
   },
 ]
 
@@ -598,32 +579,44 @@ export const techniqueReflections: TechniqueReflection[] = [
 
 export type Reference = {
   id: string
-  text: string
+  prefix: string
+  italic: string
+  suffix: string
   url?: string
 }
 
 export const references: Reference[] = [
   {
     id: 'castrillon',
-    text: 'Castrillón, O. D., Sarache, W., & Ruiz-Herrera, S. (2020). Predicción del rendimiento académico por medio de técnicas de inteligencia artificial. Formación Universitaria, 13(1), 93-102. ',
+    prefix: 'Castrillón, O. D., Sarache, W., & Ruiz-Herrera, S. (2020). Predicción del rendimiento académico por medio de técnicas de inteligencia artificial. ',
+    italic: 'Formación Universitaria, 13',
+    suffix: '(1), 93–102. ',
     url: 'https://doi.org/10.4067/S0718-50062020000100093',
   },
   {
     id: 'zimmerman',
-    text: 'Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. Theory Into Practice, 41(2), 64-70. ',
+    prefix: 'Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. ',
+    italic: 'Theory Into Practice, 41',
+    suffix: '(2), 64–70. ',
     url: 'https://doi.org/10.1207/s15430421tip4102_2',
   },
   {
     id: 'doran',
-    text: "Doran, G. T. (1981). There's a S.M.A.R.T. way to write management's goals and objectives. Management Review, 70(11), 35-36.",
+    prefix: "Doran, G. T. (1981). There's a S.M.A.R.T. way to write management's goals and objectives. ",
+    italic: 'Management Review, 70',
+    suffix: '(11), 35–36.',
   },
   {
     id: 'pauk',
-    text: 'Pauk, W., & Owens, R. J. Q. (2013). How to study in college (11th ed.). Cengage Learning.',
+    prefix: 'Pauk, W., & Owens, R. J. Q. (2013). ',
+    italic: 'How to study in college',
+    suffix: ' (11th ed.). Cengage Learning.',
   },
   {
     id: 'panadero',
-    text: 'Panadero, E. (2017). A review of self-regulated learning: Six models and four directions for research. Frontiers in Psychology, 8, 422. ',
+    prefix: 'Panadero, E. (2017). A review of self-regulated learning: Six models and four directions for research. ',
+    italic: 'Frontiers in Psychology, 8',
+    suffix: ', 422. ',
     url: 'https://doi.org/10.3389/fpsyg.2017.00422',
   },
 ]

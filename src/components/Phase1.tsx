@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Section } from './Section'
 import { Reveal } from './Reveal'
+import { ExpandableDetails } from './ExpandableDetails'
 import { objectives, planningRows, planningSummary, type Objective } from '../data/content'
 
 const strengths = [
@@ -84,6 +85,7 @@ export function Phase1() {
         next: { to: 'fase-2', label: 'Fase 2 · Ejecución y monitoreo' },
       }}
     >
+      <ExpandableDetails summary="Ampliar: diagnóstico, tres objetivos SMART y matriz semanal">
       <Reveal>
         <div className="flex items-start gap-3 rounded-2xl border border-tech/25 bg-tech/[0.04] p-4">
           <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-tech" />
@@ -251,6 +253,7 @@ export function Phase1() {
           </div>
         </Reveal>
       </div>
+      </ExpandableDetails>
     </Section>
   )
 }

@@ -15,11 +15,21 @@ export function MiniQuiz() {
     {},
   )
 
-  const answeredCount = Object.keys(answers).length
+  const answerRecord =
+    answers !== null && typeof answers === 'object' ? answers : {}
+  const validAnswers = Object.fromEntries(
+    quizQuestions.flatMap((question) => {
+      const answer = answerRecord[question.id]
+      return Number.isInteger(answer) && answer >= 0 && answer < question.options.length
+        ? [[question.id, answer]]
+        : []
+    }),
+  )
+  const answeredCount = Object.keys(validAnswers).length
   const total = quizQuestions.length
-  const score = quizQuestions.filter((question) => answers[question.id] === question.correct).length
-  const complete = answeredCount === total
-  const percent = Math.round((score / total) * 100)
+  const score = quizQuestions.filter((question) => validAnswers[question.id] === question.correct).length
+  const complete = total > 0 && answeredCount === total
+  const percent = total === 0 ? 0 : Math.round((score / total) * 100)
 
   const reset = () => setAnswers({})
 
@@ -82,7 +92,7 @@ export function MiniQuiz() {
 
       <div className="space-y-4 p-5 sm:p-6">
         {quizQuestions.map((question, index) => {
-          const selected = answers[question.id]
+          const selected = validAnswers[question.id]
           const answered = selected !== undefined
           const isCorrect = selected === question.correct
           return (
@@ -145,11 +155,16 @@ export function MiniQuiz() {
                       key={option}
                       type="button"
                       onClick={() =>
-                        setAnswers((prev) =>
-                          prev[question.id] !== undefined
-                            ? prev
-                            : { ...prev, [question.id]: optionIndex },
-                        )
+                        setAnswers((prev) => {
+                          const current =
+                            prev !== null && typeof prev === 'object' ? prev : {}
+                          const currentAnswer = current[question.id]
+                          return Number.isInteger(currentAnswer) &&
+                            currentAnswer >= 0 &&
+                            currentAnswer < question.options.length
+                            ? current
+                            : { ...current, [question.id]: optionIndex }
+                        })
                       }
                       disabled={answered}
                       aria-pressed={isSelected}

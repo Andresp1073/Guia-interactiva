@@ -12,15 +12,22 @@ type ChecklistProps = {
 export function Checklist({ title, subtitle, storageKey, groups }: ChecklistProps) {
   const [checked, setChecked] = useLocalStorage<string[]>(storageKey, [])
   const allIds = groups.flatMap((group) => group.items.map((item) => item.id))
-  const validChecked = checked.filter((id) => allIds.includes(id))
+  const validChecked = Array.isArray(checked)
+    ? [...new Set(checked.filter((id): id is string => typeof id === 'string' && allIds.includes(id)))]
+    : []
   const total = allIds.length
   const done = validChecked.length
   const percent = total === 0 ? 0 : Math.round((done / total) * 100)
 
   const toggle = (id: string) => {
-    setChecked((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    )
+    setChecked((prev) => {
+      const current = Array.isArray(prev)
+        ? [...new Set(prev.filter((item): item is string => typeof item === 'string' && allIds.includes(item)))]
+        : []
+      return current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id]
+    })
   }
 
   const reset = () => setChecked([])

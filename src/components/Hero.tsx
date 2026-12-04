@@ -1,4 +1,12 @@
-import { Activity, ArrowRight, GraduationCap, Quote, RefreshCw, Target } from 'lucide-react'
+import {
+  Activity,
+  ArrowRight,
+  GraduationCap,
+  Quote,
+  RefreshCw,
+  Target,
+  Wrench,
+} from 'lucide-react'
 import { guidingAnswer, guidingQuestion } from '../data/content'
 import { PhaseNav } from './PhaseNav'
 import { Reveal } from './Reveal'
@@ -9,7 +17,9 @@ const routeSteps = [
     id: 'fase-1',
     number: '01',
     title: 'Planificación',
-    subtitle: 'Diagnóstico, objetivos SMART y matriz semanal.',
+    time: '1 min',
+    subtitle:
+      'Retoma cognición, metacognición y motivación: 2 artículos por semana durante 4 semanas, 3 h de Python y bases de datos martes y jueves, y una ficha APA 7 por fuente.',
     icon: Target,
     soft: 'bg-royal/10 text-royal',
   },
@@ -17,7 +27,9 @@ const routeSteps = [
     id: 'fase-2',
     number: '02',
     title: 'Ejecución y monitoreo',
-    subtitle: 'Lectura, escritura, quiz y checklist.',
+    time: '2 min',
+    subtitle:
+      'En Castrillón et al. (2020), J48 acertó 91,67 % en 121 estudiantes; la muestra única limita generalizar. Lee críticamente, organiza con Cornell, parafrasea y resume.',
     icon: Activity,
     soft: 'bg-emerald/10 text-teal-700',
   },
@@ -25,9 +37,21 @@ const routeSteps = [
     id: 'fase-3',
     number: '03',
     title: 'Autoevaluación y ajuste',
-    subtitle: 'Logros, dificultades y plan de acción.',
+    time: '1 min',
+    subtitle:
+      'Contrasta evidencias con tus metas, reconoce brechas y decide el siguiente ajuste.',
     icon: RefreshCw,
     soft: 'bg-amber/15 text-amber-700',
+  },
+  {
+    id: 'ia',
+    number: '04',
+    title: 'TIC e IA responsable',
+    time: '1 min',
+    subtitle:
+      'Miro, Docs, Quizizz y Padlet apoyan el trabajo; el equipo valida las propuestas de Gemini y OpenCode.',
+    icon: Wrench,
+    soft: 'bg-tech/15 text-aqua',
   },
 ]
 
@@ -84,7 +108,19 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={300}>
-          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+          <section aria-labelledby="five-minute-route" className="mt-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2
+                id="five-minute-route"
+                className="font-display text-lg font-bold text-white"
+              >
+                Recorrido esencial · 5 minutos
+              </h2>
+              <p className="text-xs text-slate-400">
+                La matriz, los ejemplos y las actividades son ampliables.
+              </p>
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {routeSteps.map((step) => (
               <a
                 key={step.id}
@@ -95,19 +131,25 @@ export function Hero() {
                   <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${step.soft}`}>
                     <step.icon className="h-4 w-4" />
                   </span>
-                  <span className="font-display text-[0.65rem] font-extrabold text-white/30">
-                    {step.number}
+                  <span className="flex items-center gap-2">
+                    <span className="text-[0.6rem] font-bold uppercase tracking-wide text-slate-400">
+                      {step.time}
+                    </span>
+                    <span className="font-display text-[0.65rem] font-extrabold text-white/30">
+                      {step.number}
+                    </span>
                   </span>
                 </div>
                 <p className="mt-3 font-display text-sm font-bold">{step.title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-400">{step.subtitle}</p>
                 <span className="mt-3 inline-flex items-center gap-1 text-[0.65rem] font-bold text-aqua">
-                  Abrir fase
+                  Ampliar
                   <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
                 </span>
               </a>
             ))}
-          </div>
+            </div>
+          </section>
         </Reveal>
 
         <Reveal delay={320}>
@@ -126,6 +168,7 @@ export function Hero() {
           <PhaseNav
             prev={{ to: 'ia', label: 'IA y referencias' }}
             next={{ to: 'fase-1', label: 'Fase 1 · Planificación' }}
+            dark
             className="mt-7"
           />
         </Reveal>

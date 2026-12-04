@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { Reveal } from './Reveal'
 import { PhaseNav } from './PhaseNav'
+import { ExpandableDetails } from './ExpandableDetails'
 import { aiRows, references } from '../data/content'
 
 export function AiSection() {
@@ -31,7 +32,11 @@ export function AiSection() {
               Uso crítico y responsable de la inteligencia artificial
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              La IA apoyó la estructura y la redacción, nunca sustituyó el juicio académico.
+              Gemini apoyó la estructuración de la guía y la formulación inicial de objetivos;
+              OpenCode se utilizó para desarrollar la experiencia web interactiva y auditar su
+              calidad técnica (QA). La IA nunca sustituyó el juicio académico: el equipo contrastó
+              los aportes con el artículo y las referencias teóricas, e hizo explícitas sus
+              correcciones en la tabla.
             </p>
           </header>
         </Reveal>
@@ -39,10 +44,12 @@ export function AiSection() {
         <PhaseNav
           prev={{ to: 'fase-3', label: 'Fase 3 · Autoevaluación y ajuste' }}
           next={{ to: 'inicio', label: 'Inicio · Reiniciar recorrido' }}
+          dark
           className="mt-8"
         />
 
         <div className="mt-10">
+          <ExpandableDetails dark summary="Ver prompts, aportes, modificaciones y justificaciones">
           <Reveal>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -95,6 +102,7 @@ export function AiSection() {
             </p>
 
           </Reveal>
+          </ExpandableDetails>
         </div>
 
         <div className="mt-12">
@@ -114,10 +122,12 @@ export function AiSection() {
                 Zimmerman, 2002).
               </p>
             </div>
+
           </Reveal>
         </div>
 
         <div className="mt-12">
+          <ExpandableDetails dark summary="Bibliografía · Ver referencias APA 7">
           <Reveal>
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-aqua">
@@ -137,28 +147,32 @@ export function AiSection() {
               <Reveal key={reference.id} delay={index * 50}>
                 <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
                   <p className="hanging-indent text-xs leading-6 text-slate-300 sm:text-sm sm:leading-7">
-                    {reference.text}
-                    {reference.url ? (
-                      <a
-                        href={reference.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-aqua underline decoration-aqua/30 underline-offset-4 hover:text-white"
-                      >
-                        {reference.url}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    ) : null}
+                    {reference.prefix}
+                    <em>{reference.italic}</em>
+                    {reference.suffix}
                   </p>
+                  {reference.url ? (
+                    <a
+                      href={reference.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 block max-w-full break-all text-xs leading-relaxed text-aqua underline decoration-aqua/30 underline-offset-4 hover:text-white"
+                    >
+                      {reference.url}
+                      <ExternalLink className="ml-1 inline h-3 w-3" />
+                    </a>
+                  ) : null}
                 </article>
               </Reveal>
             ))}
           </div>
+          </ExpandableDetails>
         </div>
 
         <PhaseNav
           prev={{ to: 'fase-3', label: 'Fase 3 · Autoevaluación y ajuste' }}
           next={{ to: 'inicio', label: 'Inicio · Reiniciar recorrido' }}
+          dark
           className="mt-12"
         />
 

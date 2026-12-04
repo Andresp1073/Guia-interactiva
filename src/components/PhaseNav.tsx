@@ -1,54 +1,65 @@
+import { ArrowLeft, ArrowRight, House } from 'lucide-react'
+
 type NavTarget = { to: string; label: string }
 
 type PhaseNavProps = {
   prev?: NavTarget
   next?: NavTarget
   className?: string
+  dark?: boolean
 }
 
-export function PhaseNav({ prev, next, className = '' }: PhaseNavProps) {
+export function PhaseNav({ prev, next, className = '', dark = false }: PhaseNavProps) {
+  const showPrev = prev && prev.to !== 'inicio'
+  const secondaryStyle = dark
+    ? 'border-white/25 bg-white/[0.08] text-white hover:bg-white/[0.14] active:bg-white/20'
+    : 'border-slate-900/15 bg-white text-navy hover:bg-slate-900/[0.05] active:bg-slate-900/10'
+  const secondarySubtitle = dark ? 'text-white/75' : 'text-navy/70'
+
   return (
     <nav
       aria-label="Navegación entre secciones"
-      className={`grid gap-2 sm:grid-cols-[1fr_auto_1fr] ${className}`}
+      className={`flex w-full flex-col items-stretch gap-3 rounded-2xl bg-transparent md:flex-row ${className}`}
     >
-      {prev ? (
+      {showPrev ? (
         <a
           href={`#${prev.to}`}
-          aria-label={`← Fase Anterior: ${prev.label}`}
-          className="flex items-center rounded-2xl border border-navy/10 bg-white px-4 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-tech/50 hover:shadow-soft"
+          aria-label={`Fase Anterior: ${prev.label}`}
+          className={`order-2 flex h-[60px] w-full min-w-0 items-center justify-start gap-3 rounded-2xl border px-4 py-2.5 text-left transition-colors md:order-1 md:flex-1 ${secondaryStyle}`}
         >
+          <ArrowLeft className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span className="min-w-0">
-            <span className="block text-xs font-bold text-ink">← Fase Anterior</span>
-            <span className="mt-0.5 block truncate text-[0.65rem] text-slate-400">{prev.label}</span>
+            <span className="block truncate text-sm font-bold">Fase Anterior</span>
+            <span className={`mt-0.5 block truncate text-xs ${secondarySubtitle}`}>{prev.label}</span>
           </span>
         </a>
-      ) : (
-        <span className="hidden sm:block" aria-hidden="true" />
-      )}
+      ) : null}
 
       <a
         href="#inicio"
-        aria-label="🏠 Menú Principal"
-        className="flex items-center justify-center rounded-2xl bg-navy px-4 py-3 text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-royal"
+        aria-label="Menú Principal"
+        className={`order-3 flex h-[60px] w-full items-center justify-center gap-3 rounded-2xl border px-6 py-2.5 transition-colors md:order-2 md:w-auto md:flex-[0_0_auto] ${secondaryStyle}`}
       >
-        <span className="text-xs font-bold">🏠 Menú Principal</span>
+        <House className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <span className="text-left">
+          <span className="block whitespace-nowrap text-sm font-bold">Menú Principal</span>
+          <span className={`mt-0.5 block text-xs ${secondarySubtitle}`}>Volver al inicio</span>
+        </span>
       </a>
 
       {next ? (
         <a
           href={`#${next.to}`}
           aria-label={`Siguiente Fase: ${next.label}`}
-          className="flex items-center rounded-2xl bg-amber px-4 py-3 text-ink shadow-soft transition hover:-translate-y-0.5 hover:bg-amber-400"
+          className="order-1 flex h-[60px] w-full min-w-0 items-center justify-end gap-3 rounded-2xl bg-amber px-4 py-2.5 text-right text-ink transition-colors hover:bg-amber-400 active:bg-amber-500 md:order-3 md:flex-1"
         >
-          <span className="min-w-0 sm:flex-1 sm:text-right">
-            <span className="block text-xs font-bold">Siguiente Fase →</span>
-            <span className="mt-0.5 block truncate text-[0.65rem] text-ink/60">{next.label}</span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold">Siguiente Fase</span>
+            <span className="mt-0.5 block truncate text-xs text-ink/75">{next.label}</span>
           </span>
+          <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
         </a>
-      ) : (
-        <span className="hidden sm:block" aria-hidden="true" />
-      )}
+      ) : null}
     </nav>
   )
 }
