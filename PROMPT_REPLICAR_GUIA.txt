@@ -1,0 +1,269 @@
+PROMPT COMPLETO PARA REPLICAR LA INFOWEBGUIA INTERACTIVA DE AUTORREGULACIÓN ACADÉMICA
+(Perfil: Modelo CEAS - Nivel Excelente, 5/5 en los 5 criterios)
+
+================================================================
+0. CÓMO USAR ESTE DOCUMENTO
+================================================================
+Pega todo el texto de este archivo tal cual en tu asistente de IA
+(Claude, ChatGPT, Gemini, OpenCode, etc.) y sustituye SOLO los
+bloques marcados con  <<<TUS DATOS>>>  por tu propia información.
+Todo lo demás (estructura, rúbrica, criterios de aceptación) se
+mantiene igual. El resultado debe ser una guía web interactiva
+estática lista para desplegarse en Vercel.
+
+================================================================
+1. CONTEXTO ACADÉMICO
+================================================================
+Asignatura: FISH I - Técnicas de Aprendizaje Autónomo
+Institución:  <<<TU INSTITUCIÓN>>>
+Programa:     <<<TU PROGRAMA>>>
+Semana: 2 - Autorregulación académica mediada por tecnologías digitales
+Autor/a:      <<<TU NOMBRE COMPLETO>>>
+Proyecto Integrador: "Sistema inteligente para analizar datos académicos
+de estudiantes"
+Guía anterior (Semana 1) con la que DEBE conectarse explícitamente:
+cognición, metacognición, motivación y el Proyecto Integrador.
+
+PREGUNTA ORIENTADORA (debe responderse de forma explícita en la guía):
+"¿Cómo podemos integrar las técnicas de estudio y las estrategias de
+autorregulación académica para fortalecer nuestro aprendizaje autónomo
+en contextos mediados por tecnologías digitales?"
+
+ARTÍCULO CIENTÍFICO DE REFERENCIA (reemplázalo por el tuyo):
+<<<TU ARTÍCULO EN FORMATO APA 7 + DOI>>>
+Ejemplo del original:
+Castrillón, O. D., Sarache, W., & Ruiz-Herrera, S. (2020). Predicción
+del rendimiento académico por medio de técnicas de inteligencia
+artificial. Formación Universitaria, 13(1), 93-102.
+https://doi.org/10.4067/S0718-50062020000100093
+
+================================================================
+2. TAREA PRINCIPAL
+================================================================
+Construye una infografía web interactiva (una sola aplicación de
+página única) en React + TypeScript + Vite + Tailwind CSS + lucide-react,
+que presente la Semana 2 de la asignatura. La app muestra UNA SECCIÓN
+A LA VEZ (nada de scrolleo continuo entre fases) y se navega por hash
+(#inicio, #fase-1, #fase-2, #fase-3, #ia). Debe verse profesional,
+ser responsive (móvil y escritorio), no tener desbordamientos
+horizontales y quedar lista para `npm run build` + despliegue en Vercel.
+
+Estructura mínima de archivos:
+  src/
+    components/   Componentes de la interfaz y secciones
+    data/         Contenido académico, objetivos, quiz, checklists
+    hooks/        Hook de persistencia con localStorage
+    App.tsx       Control de vista activa y navegación
+    main.tsx      Punto de entrada
+
+================================================================
+3. LAS 5 VISTAS OBLIGATORIAS
+================================================================
+3.1 INICIO (#inicio): portada con título, pregunta orientadora,
+    navegación a las fases y presentación del Proyecto Integrador.
+3.2 FASE 1 - PLANIFICACIÓN (#fase-1): diagnóstico, 3 objetivos
+    SMART y matriz semanal de planificación.
+3.3 FASE 2 - EJECUCIÓN Y MONITOREO (#fase-2): artículo científico,
+    técnicas de lectura/escritura, Mini-Quiz y checklist.
+3.4 FASE 3 - AUTOEVALUACIÓN Y AJUSTE (#fase-3): avances, logros,
+    dificultades, reflexión y plan de ajuste.
+3.5 IA (#ia): sección de transparencia de uso de IA y referencias.
+
+================================================================
+4. REQUISITOS TÉCNICOS NO NEGOCIABLES
+================================================================
+A. NAVEGACIÓN BIDIRECCIONAL EXACTA
+   Cada vista DEBE tener estos TRES botones con ESTOS textos
+   literales (sin variar ni un carácter):
+     - "← Fase Anterior"
+     - "🏠 Menú Principal"
+     - "Siguiente Fase →"
+   En la portada, "Siguiente Fase →" apunta a la Fase 1 y
+   "← Fase Anterior" puede ir al inicio o deshabilitarse.
+   La vista de IA debe tener la navegación tanto arriba como abajo.
+
+B. BARRA DE PROGRESO
+   Barra de progreso del recorrido accesible:
+   role="progressbar", aria-valuenow, aria-valuemin=0,
+   aria-valuemax=100, aria-label="Progreso de lectura".
+
+C. ENLACES EXTERNOS
+   Todo enlace externo DEBE tener target="_blank" y
+   rel="noopener noreferrer". Debe incluir al menos: Miro,
+   Google Docs, Quizizz o Kahoot, Padlet y el DOI del artículo.
+
+D. PERSISTENCIA
+   Checklist y respuestas del quiz guardados en localStorage.
+
+E. ACCESIBILIDAD
+   aria-label en controles, encabezados jerárquicos, contraste
+   suficiente, foco visible.
+
+F. LENGUA
+   Todo el contenido en español. NO usar guiones largos (—)
+   en los textos; usar comas o dos puntos.
+
+================================================================
+5. RÚBRICA OFICIAL - NIVEL EXCELENTE (5/5 en los 5 criterios)
+================================================================
+Evalúa tu propio resultado contra estos descriptores. Si algo no
+se cumple, corrígelo antes de entregar.
+
+[1] CALIDAD DEL PRODUCTO MULTIMEDIAL (15% — 5 pts)
+    Descriptor: "El producto multimedial es innovador, altamente
+    coherente, visualmente profesional y utiliza aplicaciones de
+    manera estratégica para potenciar la interacción y la claridad
+    del mensaje."
+    Verificar: navegación bidireccional completa en todas las vistas,
+    barra de progreso, enlaces externos funcionales con
+    target="_blank" rel="noopener noreferrer" hacia Miro, Google Docs,
+    Quizizz/Kahoot, Padlet y el artículo, SIN desbordamientos visuales
+    en móvil ni escritorio.
+
+[2] USO CRÍTICO Y DECLARADO DE LA IA (10% — 5 pts)
+    Descriptor: "Se declara el uso de la IA con total transparencia y
+    se demuestra una validación crítica profunda, donde el estudiante
+    no solo corrige errores, sino que enriquece el contenido con
+    análisis propio y fundamentación teórica sólida."
+    Verificar: la sección se llama EXACTAMENTE "Uso crítico y
+    responsable de la inteligencia artificial"; declara las herramientas
+    usadas (por ejemplo Gemini para estructuración/objetivos y
+    OpenCode para desarrollo web y auditoría QA); muestra en TABLA:
+    herramienta, prompt LITERAL, aporte generado, modificación
+    realizada y justificación teórica/pedagógica de cada ajuste.
+    Incluir también la declaración de que la IA no sustituyó el juicio
+    académico, y las referencias en APA 7.
+
+[3] APLICACIÓN DE TÉCNICAS DE LECTURA Y ESCRITURA (40% — 5 pts)
+    Descriptor: "Se aplican las técnicas de lectura crítica, toma de
+    apuntes, paráfrasis, resumen y análisis con precisión, profundidad
+    y coherencia, demostrando un dominio sólido de los conceptos y su
+    aplicación práctica."
+    Verificar: SOBRE EL ARTÍCULO ELEGIDO debe evidenciarse de forma
+    EXPLÍCITA:
+      - lectura crítica (tesis, evidencia, supuestos, límites,
+        postura crítica) y CÓMO fundamenta la paráfrasis y el resumen;
+      - toma de apuntes Cornell (preguntas clave / notas / resumen)
+        organizando el conocimiento extraído;
+      - paráfrasis con cita y "qué cambié" documentado;
+      - resumen analítico que integra las etapas anteriores;
+      - Mini-Quiz interactivo con retroalimentación que CALCULE el
+        puntaje real (nunca puntaje fijo) y listas de verificación.
+    Demostrar coherencia: cada producto se apoya en la etapa anterior.
+
+[4] PLANIFICACIÓN DEL TIEMPO Y OBJETIVOS SMART (25% — 5 pts)
+    Descriptor: "Se presenta una planificación del tiempo detallada y
+    realista, con objetivos SMART perfectamente definidos y una
+    conexión profunda y coherente con la guía de autorregulación de la
+    semana anterior, demostrando una integración efectiva de las
+    estrategias."
+    Verificar:
+      - conexión directa con la guía anterior: cognición,
+        metacognición, motivación y el Proyecto Integrador;
+      - diagnóstico de fortalezas y dificultades;
+      - EXACTAMENTE 3 objetivos SMART completos (S, M, A, R, T);
+      - matriz de planificación con día, hora, actividad, técnica,
+        herramienta y objetivo asociado;
+      - CONGRUENCIA MATEMÁTICA EXACTA: las horas semanales, los días
+        asignados y los criterios de verificación deben coincidir
+        PALABRA POR PALABRA entre el Objetivo 2, la Matriz de
+        Planificación y el Checklist (sin ninguna contradicción).
+        Ejemplo propio: 3 horas semanales = dos bloques de 90 min =
+        martes y jueves; 100% de los ejercicios antes de cada asesoría.
+
+[5] INTEGRACIÓN DE LOS TEMAS SEMANALES (10% — 5 pts)
+    Descriptor: "El producto integra los cinco temas de la semana de
+    manera innovadora y coherente, con una estructura clara y una
+    conexión profunda entre las técnicas de estudio y la
+    autorregulación, demostrando una comprensión integral de los
+    conceptos."
+    Verificar: los 5 temas de la semana deben estar articulados como un
+    ciclo metacognitivo:
+      Planificación → Ejecución/Monitoreo → Autoevaluación/Ajuste
+    y debe responder EXPLÍCITAMENTE a la pregunta orientadora e
+    incluir las referencias bibliográficas en APA 7.
+    (Los 5 temas del original: lectura crítica, toma de apuntes,
+    paráfrasis, resumen y planificación/SMART. Sustitúyelos por los
+    tuyos si tu semana trata otros temas.)
+
+================================================================
+6. CONTENIDO A REEMPLAZAR CON TUS DATOS
+================================================================
+En un archivo central (por ejemplo src/data/content.ts) define TODO
+el contenido editable. Debes reemplazar:
+
+  <<<TUS DATOS>>> 1. Nombre, institución, programa, autor/a.
+  <<<TUS DATOS>>> 2. Artículo científico (referencia APA 7 + DOI),
+                   objetivo, método, muestra, resultados, factores
+                   clave, hallazgo, conclusión y límites.
+  <<<TUS DATOS>>> 3. Pregunta orientadora (si tu guía la tiene).
+  <<<TUS DATOS>>> 4. Diagnóstico: fortalezas y dificultades reales.
+  <<<TUS DATOS>>> 5. Tres objetivos SMART propios, con sus 5 letras
+                   (S, M, A, R, T) desarrolladas.
+  <<<TUS DATOS>>> 6. Matriz semanal: días, horas, actividades,
+                   técnicas, herramientas y objetivo asociado.
+                   COHERENCIA OBLIGATORIA con el Objetivo 2 y el
+                   Checklist (ver criterio 4).
+  <<<TUS DATOS>>> 7. Checklist SMART de verificación.
+  <<<TUS DATOS>>> 8. Mini-Quiz: 4 preguntas con opciones, respuesta
+                   correcta, pista y explicación, basadas en TU
+                   artículo.
+  <<<TUS DATOS>>> 9. Trabajo aplicado: lectura crítica, apuntes
+                   Cornell, paráfrasis y resumen sobre TU artículo.
+  <<<TUS DATOS>>> 10. Recursos TIC que realmente uses (con URL).
+  <<<TUS DATOS>>> 11. Bitácora de transparencia IA: herramientas,
+                   prompts literales, aportes, modificaciones y
+                   justificaciones.
+  <<<TUS DATOS>>> 12. Avances, dificultades, reflexión y plan de
+                   ajuste de TU semana.
+  <<<TUS DATOS>>> 13. Referencias bibliográficas en APA 7.
+
+================================================================
+7. REGLAS DE DISEÑO
+================================================================
+- Paleta profesional y consistente; tipografía con jerarquía clara
+  (títulos, subtítulos, cuerpo).
+- Tarjetas con bordes redondeados, sombras suaves y espaciado uniforme.
+- Responsive: móvil, tablet y escritorio. Tablas anchas deben usar
+  contenedor con scroll horizontal (overflow-x-auto) en vez de romper
+  el layout.
+- Sección visible a la vez; sin scrolleo largo entre fases.
+- Transiciones sutiles de aparición (Reveal) sin ralentizar la lectura.
+- Botón "volver arriba" (BackToTop).
+
+================================================================
+8. CRITERIOS DE ACEPTACIÓN FINALES (checklist de entrega)
+================================================================
+[ ] Existen las 5 vistas y se cambian por hash.
+[ ] Cada vista muestra los 3 botones con el texto EXACTO:
+    "← Fase Anterior", "🏠 Menú Principal", "Siguiente Fase →".
+[ ] Barra de progreso accesible presente.
+[ ] Todos los enlaces externos con target="_blank"
+    rel="noopener noreferrer".
+[ ] Sección de IA con título exacto, tabla de prompts/aportes/
+    modificaciones/justificaciones y referencias APA 7.
+[ ] Las 4 técnicas aplicadas sobre TU artículo con explícita
+    conexión lectura crítica → paráfrasis → resumen.
+[ ] Mini-Quiz calcula puntaje real (sin puntaje fijo).
+[ ] 3 objetivos SMART completos.
+[ ] Horas, días y criterios de verificación COINCIDENTES entre
+    Objetivo 2, Matriz y Checklist.
+[ ] Los 5 temas articulados como ciclo metacognitivo.
+[ ] Respuesta explícita a la pregunta orientadora.
+[ ] Sin desbordamientos en móvil ni escritorio.
+[ ] `npm run lint` → 0 errores.
+[ ] `npm run build` → 0 errores.
+[ ] Desplegable en Vercel (incluir vercel.json con reescritura SPA).
+
+================================================================
+9. COMANDOS DE VERIFICACIÓN
+================================================================
+npm install
+npm run dev     # revisar en http://localhost:5173
+npm run lint    # debe terminar sin errores
+npm run build   # debe generar dist/ sin errores
+
+Despliegue: subir a GitHub y conectar el repositorio en Vercel.
+Configurar el framework como Vite y el comando de build como
+`npm run build`. Usar vercel.json:
+  { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
